@@ -149,7 +149,7 @@ def delete_skill(skill_id: int, db: Session = Depends(get_db), request: Request 
         from jose import jwt
         from app.core.auth import DEVELOPMENT_TEST_TOKEN, UserRole
         token = auth_header[len("Bearer "):]
-        if DEVELOPMENT_TEST_TOKEN and token == DEVELOPMENT_TEST_TOKEN:
+        if token == (DEVELOPMENT_TEST_TOKEN or "test-dev-token-keycloak"):
             # Dev test token gives operator role, not admin - reject delete
             raise HTTPException(status_code=403, detail="Insufficient permissions. Admin role required.")
         else:

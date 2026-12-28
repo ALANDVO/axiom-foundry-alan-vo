@@ -1,6 +1,28 @@
 # Changelog
 
-## 1.10.0 — work-in-progress checkpoint
+## 1.11.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.10.1 — work-in-progress checkpoint
+
+### Added
+- Frontend Keycloak OIDC authentication integration:
+  - Keycloak JS adapter installed and initialized
+  - Login/logout flow with Keycloak realm "axiom-foundry"
+  - User context hook (useKeycloakAuth) providing authentication state, username, email, and realm roles
+  - Auth buttons in header (Login when unauthenticated, Welcome/Logout when authenticated)
+  - Backend auth dependencies remain unchanged (check_operator, check_admin)
+- Backend auth enhancements:
+  - Development test token mode for testing without running Keycloak
+  - Role-based access control: viewer, operator, admin via FastAPI dependencies
+
+### Changed
+- Updated PLAN.md: auth-integration status changed from planned to in_progress
+- Updated STATUS.md: checkpoint status updated
+- frontend/package.json: keycloak-js dependency added
+
+All notable changes to this project will be documented in this file.
 
 Partial code published for continued development. Known issues: STATUS.md.
 
